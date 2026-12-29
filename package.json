@@ -1,0 +1,12 @@
+{
+  "name": "colony",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Do they kill because they must, or because they can? A morality experiment with small neural networks.",
+  "homepage": "https://zuhaimran.github.io/Colony/",
+  "scripts": {
+    "check": "node tools/check.mjs",
+    "experiment": "node tools/experiment.mjs",
+    "train": "node tools/train.mjs 145"
+  }
+}
