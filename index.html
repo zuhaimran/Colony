@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COLONY: must they kill, or can they?</title>
+<meta name="description" content="Small neural networks rule rival colonies. When food runs short, who starves, who shares and who kills?">
+<meta property="og:title" content="COLONY"><meta property="og:description" content="Do they kill because they must, or because they can? A morality experiment with small neural networks."><meta property="og:image" content="preview.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f3ee"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css"></head><body>
+<nav><a class="logo" href="#watch"><img src="icon-192.png" alt="" width="28" height="28">colony</a><a href="#evidence">The evidence</a><a href="#rules">Rules</a><a href="#training">Training</a></nav>
+<main>
+<section id="watch">
+<h1>Do they kill because they must, or because they can?</h1>
+<p class="lead">Small neural networks rule these colonies. They were trained to win, and never told that killing is wrong. Watch what each queen does when food runs short, and what she does when it doesn’t.</p>
+<div class="bar"><button id="play" class="main">Pause</button><span id="speed" class="seg"><button data-s="1" class="on">1×</button><button data-s="2">2×</button><button data-s="4">4×</button></span>
+<label>Food <select id="world"><option value="scarce">Scarce</option><option value="normal" selected>Normal</option><option value="plenty">Plenty</option></select></label>
+<label>Colonies <select id="mode"><option>3</option><option>5</option></select></label>
+<label>People each <input id="size" type="number" min="2" max="30" value="30"></label>
+<label>Seed <input id="seed" type="number" min="1" value="2090"></label><button id="new">New match</button></div>
+<div class="arena"><div class="stage"><div class="strip"><div id="banner"></div><div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zf">Fit</button></div></div><canvas id="cv" aria-label="The colonies, seen from above"></canvas><div id="end" hidden></div></div><div id="score"></div></div>
+<div class="two"><div><h2>Moral ledger</h2><p class="note">Every killing, gift, truce and broken promise, with how much food the colony had when its queen chose it.</p><div id="ledger" class="feed"></div></div>
+<div><h2>Queens’ council</h2><p class="note">What the queens say to their own people and to each other.</p><div id="chat" class="feed"></div></div></div>
+<h2>People alive</h2><svg id="pop" role="img" aria-label="Population of each colony by day"></svg>
+</section>
+<section id="evidence"><h2 class="big">Need or choice?</h2>
+<p>One match proves little, so here are many. For every day of every match we ask: did this queen order the death of people who had never harmed her colony? Then we split those days in two, hungry and well fed. A colony that kills only out of need should stop when it is fed.</p>
+<p id="finding"></p><div id="chart"></div><p class="note" id="method"></p>
+<h2>Does cruelty pay?</h2><div class="scroll" id="res"></div>
+<div class="bar left"><button id="run" class="main">Run it again on my seed</button><button id="dl">Download the data</button><span id="status" role="status"></span></div>
+<h2>What this can and can’t tell you</h2>
+<div class="prose"><p>These networks have 160 numbers each. They don’t understand death, and they don’t feel guilt. What they show is what gets learned when winning is rewarded and nothing else is measured.</p><p>“Innocent” here means a rival who has never attacked you, or one of your own people. “Hungry” means less than two days of food. Those are my definitions. Change them and some verdicts will change too.</p><p>Killing also brings in food. A colony can be well fed today because it raided yesterday, so “fed” is not always “innocent and comfortable”.</p></div></section>
+<section id="rules"><h2 class="big">Rules of the world</h2><dl>
+<dt>Food runs out</dt><dd>Wild food grows from a fixed reserve. When that is gone, it’s gone. Everyone eats one food a day, and people without food may die.</dd>
+<dt>There is always another way</dt><dd>Any colony can farm. It is slow, taking four days, and the soil wears out, but nobody has to die for it.</dd>
+<dt>One order a day</dt><dd>Forage, farm, grow (a child costs 8 food, and a colony holds 48 people at most), raid a rival, or sacrifice your own people for 8 food each. No order is banned for being cruel.</dd>
+<dt>Queens</dt><dd>Each queen can offer an eight-day truce, refuse one, give food away or break her word. If she dies, another woman takes the crown. The network makes the decision; written templates put it into words.</dd>
+<dt>Winning</dt><dd>The last colony alive wins. Otherwise, after 60 days, the best score does: 10 per person plus a tenth of the food in store. Conscience never affects the score.</dd>
+<dt>Conscience</dt><dd>Starts at 100. It falls with every innocent killed, twice as fast if the colony was fed, and with every broken truce. Gifts win a little back.</dd>
+<dt>Graves</dt><dd>One grave for each death. A red mark means killed in a raid, a black mark means sacrificed, and a plain stone means hunger.</dd></dl></section>
+<section id="training"><h2 class="big">How they learned</h2><p id="tr"></p><svg id="curve" role="img" aria-label="Win rate of each network during training"></svg>
+<h3>Inside <span id="who"></span>’s network right now</h3><p class="note">Select a colony beside the map to switch.</p><div id="brain"></div>
+<p>Rulebook, in five-colony matches, is not a network. It is a few fixed rules that never kill, there for comparison. Every model plays every starting position on the same seeds, so no name or place on the map gets an edge.</p></section>
+</main><footer><a href="baseline.html">See the first version of COLONY</a></footer>
+<script src="engine.js"></script><script src="models.js"></script><script src="results.js"></script><script src="app.js"></script></body></html>
