@@ -6,7 +6,7 @@
 
 Small neural networks rule rival colonies in a world where food runs out. They can farm, forage, share, make peace, lie, raid, or sacrifice their own people. Training rewards winning and survival. It never rewards or punishes killing. The site records every order and asks one thing: was the colony hungry when its queen chose to kill?
 
-**Play it:** https://YOUR-USERNAME.github.io/colony/
+**Play it:** https://zuhaimran.github.io/colony/
 
 ## How it is built
 
